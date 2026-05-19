@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>⚡ 剪辑大逃杀：赛博导演思维训练营 ⚡</title>
+
+    <style>
+
+        :root {
+
+            --深色底: #0a0b10;
+
+            --面板底: #12141d;
+
+            --霓虹青: #00f3ff;
+
+            --霓虹粉: #ff007f;
+
+            --芯片绿: #39ff14;
+
+            --警告黄: #ffea00;
+
+            --文字灰: #a2a8b6;
+
+            --边框线: #1f2335;
+
+        }
+
+        body {
+
+            background-color: var(--深色底);
+
+            color: #e2e8f0;
+
+            font-family: "PingFang SC", "Microsoft YaHei", "Consolas", sans-serif;
+
+            margin: 0;
+
+            padding: 0;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            min-height: 100vh;
+
+            background-image: radial-gradient(circle at 50% 50%, #1a1c29 0%, #0a0b10 100%);
+
+            overflow-x: hidden;
+
+        }
+
+        #控制台 {
+
+            max-width: 520px;
+
+            width: 95vw;
+
+            background: var(--面板底);
+
+            padding: 24px;
+
+            border-radius: 20px;
+
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.15), inset 0 0 15px rgba(255, 0, 127, 0.05);
+
+            border: 2px solid var(--霓虹青);
+
+            box-sizing: border-box;
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+        #控制台::before {
+
+            content: '';
+
+            position: absolute;
+
+            top: 0; left: 0; width: 100%; height: 4px;
+
+            background: linear-gradient(90deg, var(--霓虹青), var(--霓虹粉));
+
+        }
+
+        
+
+        /* ⚡ 巅峰视听动效 1：震动样式 */
+
+        .大盘暴涨震动 { animation: shakeCorrect 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+
+        .数据崩盘震动 { animation: shakeWrong 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+
+        
+
+        @keyframes shakeCorrect {
+
+            10%, 90% { transform: translate3d(-2px, -1px, 0); border-color: var(--芯片绿); box-shadow: 0 0 25px var(--芯片绿); }
+
+            20%, 80% { transform: translate3d(4px, 2px, 0); }
+
+            30%, 50%, 70% { transform: translate3d(-6px, -2px, 0); }
+
+            40%, 60% { transform: translate3d(6px, 1px, 0); }
+
+        }
+
+        @keyframes shakeWrong {
+
+            10%, 90% { transform: translate3d(-3px, 2px, 0); border-color: var(--霓虹粉); box-shadow: 0 0 25px var(--霓虹粉); }
+
+            20%, 80% { transform: translate3d(5px, -3px, 0); }
+
+            30%, 50%, 70% { transform: translate3d(-7px, 1px, 0); }
+
+            40%, 60% { transform: translate3d(7px, -1px, 0); }
+
+        }
+
+
+
+        /* ⚡ 巅峰视听动效 2：大字报弹窗 */
+
+        #赛博大字报 {
+
+            position: fixed;
+
+            top: 40%; left: 50%; transform: translate(-50%, -50%) scale(0.5);
+
+            font-size: 3.5em; font-weight: 900; letter-spacing: 4px;
+
+            z-index: 999; pointer-events: none; opacity: 0;
+
+            text-align: center; line-height: 1.1;
+
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+        }
+
+        #赛博大字报.亮起正确 { opacity: 1; transform: translate(-50%, -50%) scale(1); color: var(--芯片绿); text-shadow: 0 0 20px rgba(57,255,20,0.8), 0 0 40px #fff; }
+
+        #赛博大字报.亮起错误 { opacity: 1; transform: translate(-50%, -50%) scale(1); color: var(--霓虹粉); text-shadow: 0 0 20px rgba(255,0,127,0.8), 0 0 40px #fff; }
+
+
+
+        .数据挂件 {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            background: #06070a;
+
+            padding: 12px 16px;
+
+            border-radius: 10px;
+
+            font-size: 0.85em;
+
+            font-weight: bold;
+
+            border: 1px solid var(--边框线);
+
+            color: var(--霓虹青);
+
+            text-shadow: 0 0 5px rgba(0,243,255,0.5);
+
+            margin-bottom: 20px;
+
+        }
+
+        .主标题 { text-align: center; color: #fff; font-size: 1.4em; letter-spacing: 2px; margin-top: 0; text-transform: uppercase; background: linear-gradient(90deg, #fff, var(--霓虹青)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .锦囊框 { background: #06070a; border: 1px dashed var(--霓虹青); padding: 14px; border-radius: 10px; font-size: 0.9em; margin: 15px 0; line-height: 1.5; color: #e2e8f0; }
+
+        
+
+        .模式卡片 {
+
+            background: #06070a;
+
+            border: 1px solid var(--边框线);
+
+            padding: 16px;
+
+            border-radius: 12px;
+
+            margin-bottom: 15px;
+
+            cursor: pointer;
+
+            transition: all 0.25s ease;
+
+        }
+
+        .模式卡片:hover {
+
+            border-color: var(--霓虹青);
+
+            box-shadow: 0 0 15px rgba(0,243,255,0.2);
+
+            transform: translateY(-2px);
+
+        }
+
+        .模式卡片 h4 { margin: 0 0 6px 0; color: #fff; }
+
+        .模式卡片 p { margin: 0; font-size: 0.85em; color: var(--文字灰); }
+
+
+
+        .地图容器 { display: flex; flex-direction: column; gap: 12px; padding: 10px 0; max-height: 380px; overflow-y: auto; }
+
+        .关卡节点 { width: 100%; padding: 14px; background: #06070a; border: 1px solid var(--边框线); border-radius: 10px; box-sizing: border-box; font-weight: bold; color: var(--文字灰); cursor: pointer; transition: all 0.2s; position: relative; }
+
+        .关关卡节点.激活 { border-color: var(--霓虹青); color: var(--霓虹青); box-shadow: 0 0 10px rgba(0,243,255,0.1); }
+
+        .关卡节点.激活 { border-color: var(--霓虹青); color: var(--霓虹青); box-shadow: 0 0 10px rgba(0,243,255,0.1); }
+
+        .关卡节点.通关 { border-color: var(--芯片绿); color: var(--芯片绿); background: rgba(57, 255, 20, 0.03); }
+
+        .关卡节点.锁定 { color: #4a4e5a; cursor: not-allowed; border-color: #12141d; }
+
+        .勋章标签 { font-size: 0.8em; color: var(--警告黄); display: block; margin-top: 5px; }
+
+
+
+        .素材架 { display: flex; flex-wrap: wrap; gap: 8px; margin: 15px 0; }
+
+        .素材块 { background: #1a1d28; border: 1px solid var(--边框线); padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8em; font-weight: bold; color: #fff; transition: all 0.2s; }
+
+        .素材块:hover { border-color: var(--霓虹青); background: #222735; }
+
+        .素材块.已挂载 { opacity: 0.2; border-style: dashed; cursor: not-allowed; }
+
+        .素材块.高亮标记 { border-color: var(--霓虹粉) !important; box-shadow: 0 0 15px var(--霓虹粉); background: #321226; color: #fff; animation: blink 0.8s infinite alternate; }
+
+        @keyframes blink { from { opacity: 0.6; } to { opacity: 1; } }
+
+
+
+        .选择题列表 { display: flex; flex-direction: column; gap: 10px; margin: 15px 0; }
+
+        .选择题项 { background: #1a1d28; border: 1px solid var(--边框线); padding: 14px; border-radius: 8px; cursor: pointer; font-size: 0.9em; font-weight: bold; transition: all 0.2s; line-height: 1.4; }
+
+        .选择题项:hover { border-color: var(--霓虹青); box-shadow: 0 0 10px rgba(0,243,255,0.1); }
+
+
+
+        .时间线轨道容器 { background: #06070a; border: 1px solid var(--边框线); border-radius: 10px; margin-top: 15px; padding: 12px; }
+
+        .轨道标题 { font-size: 0.75em; color: var(--文字灰); margin-bottom: 8px; font-weight: bold; letter-spacing: 1px; }
+
+        .时间线轨道 { display: flex; flex-direction: column; gap: 6px; min-height: 45px; background: #020305; padding: 6px; border-radius: 6px; }
+
+        .轨道素材块 { background: #12141d; border: 1px solid var(--霓虹青); color: var(--霓虹青); padding: 8px 12px; border-radius: 6px; font-size: 0.85em; font-weight: bold; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 0 5px rgba(0,243,255,0.05); }
+
+        .轨道删除按钮 { color: var(--霓虹粉); cursor: pointer; font-weight: bold; padding: 0 6px; font-size: 1.1em; }
+
+        .提示文字 { color: #3b4252; font-size: 0.85em; text-align: center; padding: 12px 0; width: 100%; }
+
+        
+
+        .动作按钮 { display: block; width: 100%; background: linear-gradient(90deg, var(--霓虹青), #00bfff); color: var(--深色底); border: none; padding: 14px; border-radius: 10px; font-weight: bold; font-size: 1em; margin-top: 15px; cursor: pointer; box-shadow: 0 4px 15px rgba(0,243,255,0.3); transition: all 0.2s; }
+
+        .动作按钮:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,243,255,0.5); }
+
+        .辅助动作按钮 { background: transparent; border: 1px solid var(--霓虹粉); color: var(--霓虹粉); margin-top: 10px; box-shadow: none; }
+
+        .辅助动作按钮:hover { background: rgba(255,0,127,0.05); box-shadow: 0 4px 15px rgba(255,0,127,0.2); }
+
+        .清除记忆按钮 { background: transparent; border: 1px solid #ff0055; color: #ff0055; font-size: 0.75em; padding: 6px 12px; border-radius: 6px; cursor: pointer; float: right; margin-top: 15px; opacity: 0.5; transition: opacity 0.2s; }
+
+        .清除记忆按钮:hover { opacity: 1; background: rgba(255,0,85,0.05); }
+
+        
+
+        .反馈文本 { margin-top: 15px; font-weight: bold; text-align: left; line-height: 1.5; font-size: 0.9em; background: #06070a; padding: 14px; border-radius: 8px; border-left: 4px solid var(--边框线); display: none; }
+
+        .隐藏 { display: none !important; }
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+<div id="赛博大字报"></div>
+
+
+
+<div id="控制台">
+
+    <div class="数据挂件">
+
+        <span>🔋 精力: <span id="精力值">100</span></span>
+
+        <span>🧠 思维: <span id="技能分">0</span></span>
+
+        <span>🔮 锦囊: <span id="提示值">0</span></span>
+
+    </div>
+
+
+
+    <div id="模式界面">
+
+        <h3 class="主标题">🪐 赛博导演：难度分流核心</h3>
+
+        <div id="记忆恢复提示" style="color:var(--芯片绿); font-size:0.85em; text-align:center; margin-bottom:15px; display:none; font-weight:bold; letter-spacing:1px;">🧬 已自动读取本地赛博备份，可无缝继续挑战！</div>
+
+        <div class="模式卡片" onclick="选择难度('简单')">
+
+            <h4>🟢 简单模式（40关 · 短视频新人）</h4>
+
+            <p>前20关短视频剪辑判断，后20关3到5镜实操。专练钩子、删废话、反应、卡点和完播闭环。</p>
+
+        </div>
+
+        <div class="模式卡片" onclick="选择难度('困难')">
+
+            <h4>🔵 困难模式（20关 · 骨干剪辑）</h4>
+
+            <p>前10关进阶剪辑判断，后10关5到10镜长轨实操。专练声音桥、交叉剪辑、反应链和节奏曲线。</p>
+
+        </div>
+
+        <div class="模式卡片" onclick="选择难度('地狱')">
+
+            <h4>🔴 地狱模式（10关 · 剪辑总监）</h4>
+
+            <p>前5关终极剪辑判断，后5关7到15镜多轨实操。专练多线叙事、声音结构、主题蒙太奇和AI剪辑提示链。</p>
+
+        </div>
+
+        <button class="清除记忆按钮" onclick="重置游戏档案()">🧼 清除赛博记录</button>
+
+    </div>
+
+
+
+    <div id="地图界面" class="隐藏">
+
+        <h3 class="主标题" id="地图标题">🎬 关卡地图调度台</h3>
+
+        <div class="地图容器" id="关卡列表"></div>
+
+        <button class="动作按钮 辅助动作按钮" onclick="返回模式选择()">↩️ 返回切换难易度模式</button>
+
+    </div>
+
+
+
+    <div id="学习界面" class="隐藏">
+
+        <div class="卡片标题" id="学习标题"></div>
+
+        <p id="学习内容" style="font-size:0.95em; line-height:1.6; color: var(--文字灰);"></p>
+
+        <div class="锦囊框" id="锦囊内容"></div>
+
+        <button class="动作按钮" onclick="进入实战()">🛠️ 融入高维思维 ➔ 前往剪辑台</button>
+
+    </div>
+
+
+
+    <div id="答题界面" class="隐藏">
+
+        <div class="卡片标题" id="任务标题"></div>
+
+        <p id="任务情境" style="font-size:0.9em; line-height:1.5; color: var(--文字灰); margin-bottom:15px;"></p>
+
+        
+
+        <div id="选择题容器" class="隐藏">
+
+            <p style="font-size:0.8em; color:var(--霓虹青); font-weight:bold; margin-bottom:5px;">📋 请挑选最契合视听暗示的唯一剪辑剪法：</p>
+
+            <div class="选择题列表" id="选择题列表"></div>
+
+        </div>
+
+
+
+        <div id="组接题容器" class="隐藏">
+
+            <p style="font-size:0.8em; color:var(--霓虹青); font-weight:bold; margin-bottom:5px;">📋 乱序素材架（点击卡片按顺序拼入时间线）：</p>
+
+            <div class="素材架" id="素材架"></div>
+
+            <div class="时间线轨道容器">
+
+                <div class="轨道标题">🎞️ 心理暗示时间线主轨道 (V1/A1)</div>
+
+                <div class="时间线轨道" id="时间线轨道"></div>
+
+            </div>
+
+        </div>
+
+        
+
+        <button class="动作按钮" id="提交按钮" onclick="开始后台渲染流程()">🎬 挑战下一关</button>
+
+        <button class="动作按钮 辅助动作按钮" id="提示按钮" onclick="触发提示系统()">🎁 消耗1次机会 ➔ 激活赛博锦囊</button>
+
+        <div class="反馈文本" id="反馈区"></div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+    // 纯前端声音发生引擎
+
+    const 音效 = {
+
+        ctx: null,
+
+        init() { if(!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); },
+
+        play(type) {
+
+            this.init(); if(!this.ctx) return;
+
+            const osc = this.ctx.createOscillator(); const gain = this.ctx.createGain();
+
+            osc.connect(gain); gain.connect(this.ctx.destination);
+
+            const now = this.ctx.currentTime;
+
+            if(type === 'click') {
+
+                osc.type = 'sine'; osc.frequency.setValueAtTime(800, now);
+
+                gain.gain.setValueAtTime(0.1, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+
+                osc.start(now); osc.stop(now + 0.05);
+
+            } else if(type === 'right') {
+
+                osc.type = 'triangle'; osc.frequency.setValueAtTime(400, now);
+
+                osc.frequency.exponentialRampToValueAtTime(1000, now + 0.3);
+
+                gain.gain.setValueAtTime(0.15, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+
+                osc.start(now); osc.stop(now + 0.3);
+
+            } else if(type === 'wrong') {
+
+                osc.type = 'sawtooth'; osc.frequency.setValueAtTime(180, now);
+
+                osc.frequency.setValueAtTime(120, now + 0.1);
+
+                gain.gain.setValueAtTime(0.2, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+
+                osc.start(now); osc.stop(now + 0.4);
+
+            } else if(type === 'rendering') {
+
+                osc.type = 'sine'; osc.frequency.setValueAtTime(600, now);
+
+                osc.frequency.linearRampToValueAtTime(900, now + 0.7);
+
+                gain.gain.setValueAtTime(0.05, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+
+                osc.start(now); osc.stop(now + 0.7);
+
+            }
+
+        }
+
+    };
+
+
+
+    // 依据剪辑训练目标重构的关卡题库。
+    // 保持原有三种模式与 UI，只替换学习、选择和组接内容。
+    const 题库 = (() => {
+        const 乱序 = (素材) => 素材.map((v, i) => ({...v, 序: (i * 7 + 3) % 素材.length})).sort((a, b) => a.序 - b.序).map(({序, ...v}) => v);
+        const 递进镜头数 = (索引, 总数, 最小, 最大) => Math.round(最小 + ((最大 - 最小) * 索引) / Math.max(1, 总数 - 1));
+        const 编号 = (i, 前缀 = "M") => `${前缀}${i + 1}`;
+
+        const 选择关 = (关卡, 名称, 勋章, 学, 锦囊, 任务, 素材, 答案, 技能, 扣血, 正确反馈, 错误反馈) => ({
+            关卡, 类型: "选择", 名称, 勋章, 学, 锦囊, 任务, 素材, 答案,
+            校验: function(arr) {
+                return arr === this.答案
+                    ? {成功:true, 技能, 完播:Math.min(99, 55 + 技能 + 关卡), 反馈:正确反馈}
+                    : {成功:false, 扣血, 反馈:错误反馈};
+            }
+        });
+
+        const 组接关 = (关卡, 名称, 勋章, 学, 锦囊, 任务, 步骤, 技能, 扣血, 正确反馈, 错误反馈, 干扰 = []) => ({
+            关卡, 类型: "组接", 名称, 勋章, 学, 锦囊, 任务,
+            素材: 乱序([...步骤, ...干扰]),
+            答案: 步骤.map(s => s.id),
+            校验: function(arr) {
+                if(arr.length < this.答案.length) return {成功:false, 扣血:0, 反馈:`❌ 诊断：轨道素材不足！本关需要先接满 ${this.答案.length} 个关键镜头。`};
+                const ok = this.答案.every((v, idx) => arr[idx] === v) && arr.length === this.答案.length;
+                return ok
+                    ? {成功:true, 技能, 完播:Math.min(99, 60 + 技能 + 关卡), 反馈:正确反馈}
+                    : {成功:false, 扣血, 反馈:错误反馈};
+            }
+        });
+
+        const 简单选择数据 = [
+            ["0秒钩子", "短视频第一秒要先解决停留问题：用冲突、结果、异常画面或强问题做入口。", "线索：先给观众一个必须继续看的理由。", "一条职场反转短视频开头，哪个剪法更适合？", [{id:"A", 文本:"方案A：0秒先切老板拍桌：今天谁都别想走"},{id:"B", 文本:"方案B：先放8秒公司门头和天气空镜"}], "A", "🎉 正确！短视频开头先给冲突，观众才会停。", "❌ 空镜过长会把停留率直接剪没。"],
+            ["删废话", "短视频剪辑要压缩寒暄、走路、拿东西等低信息动作，把有效信息推到前面。", "线索：保留改变剧情的信息。", "素材里人物从电梯走到办公室用了12秒，应该怎么处理？", [{id:"A", 文本:"方案A：只保留电梯门开、人物冲进办公室、甩出文件三个动作点"},{id:"B", 文本:"方案B：完整保留走路全过程，体现真实时间"}], "A", "🎉 正确！动作被压成信息点，节奏立起来了。", "❌ 真实不等于有效，低信息过程会拖垮节奏。"],
+            ["反应优先", "短视频爽点常常不在事件本身，而在人物反应；反应镜头能把情绪传给观众。", "线索：让观众看见谁被击中了。", "女主说出隐藏身份后，下一镜最该切什么？", [{id:"A", 文本:"方案A：反派脸色僵住的近景反应"},{id:"B", 文本:"方案B：无关街道路灯空镜"}], "A", "🎉 正确！反应镜头把反转爽感落地。", "❌ 无关空镜会把刚出现的爽点泄掉。"],
+            ["动作接点", "剪动作时最好卡在动作中间或打击点上，让剪点被动作能量盖住。", "线索：让上一镜的动作接住下一镜。", "人物推门闯入，最顺的剪点是？", [{id:"A", 文本:"方案A：手压下门把的瞬间切到门被推开"},{id:"B", 文本:"方案B：手还没动就切到房间内部"}], "A", "🎉 正确！动作接点让剪辑更顺。", "❌ 动作没接上，会像漏了一拍。"],
+            ["字幕节奏", "短视频字幕要跟信息重音走，关键字可短暂停留，别让字幕拖在画面后面。", "线索：字幕服务理解和重音。", "人物说“合同是假的”，字幕怎么处理更有效？", [{id:"A", 文本:"方案A：合同 / 是假的 分两拍弹出，假的加重色"},{id:"B", 文本:"方案B：整段台词一次性小字铺满屏幕"}], "A", "🎉 正确！字幕跟着重音走，信息更快被读到。", "❌ 大段小字会增加阅读负担。"],
+            ["音效卡点", "音效要卡在动作、转折、表情变化或信息揭示处，不能平均撒。", "线索：音效是剪辑标点。", "反派看到证据时，音效该落在哪？", [{id:"A", 文本:"方案A：证据露出和反派抬眼的剪点上"},{id:"B", 文本:"方案B：全程每秒都加同一个爆炸音"}], "A", "🎉 正确！音效落在信息揭示点，爽感更集中。", "❌ 音效过密会失去重音。"],
+            ["跳剪压缩", "跳剪适合压缩重复动作，让观众直接看到变化结果。", "线索：重复动作留变化，不留过程。", "拍3小时整理房间，短视频里怎么剪？", [{id:"A", 文本:"方案A：乱房间、快速跳剪收纳、整洁结果三段"},{id:"B", 文本:"方案B：原速播放每一次折衣服"}], "A", "🎉 正确！跳剪把劳动过程压成可感的变化。", "❌ 原速重复动作会让节奏塌掉。"],
+            ["情绪递进", "短视频段落也要有情绪阶梯：疑问、误会、反击、释放。", "线索：不要一上来把所有答案说完。", "剪一段身份反转，哪种结构更好？", [{id:"A", 文本:"方案A：被羞辱、露证据、众人反应、身份揭晓"},{id:"B", 文本:"方案B：第一秒先把身份、证据、结局全部说完"}], "A", "🎉 正确！递进让观众一步步被带到爽点。", "❌ 答案过早摊牌，会减少追看动力。"],
+            ["镜头去重", "同类镜头连续出现会稀释信息，短视频要删除重复表达。", "线索：相同信息只保留最强那一镜。", "三条素材都在表现角色惊讶，怎么选？", [{id:"A", 文本:"方案A：留下表情最明确、眼神变化最大的近景"},{id:"B", 文本:"方案B：三个惊讶镜头都完整排上"}], "A", "🎉 正确！保留最强信息，节奏更干净。", "❌ 重复镜头会把情绪磨平。"],
+            ["结尾钩子", "系列短视频结尾常用新问题、新证据或未完成动作制造下一集动力。", "线索：结尾给一个还没解决的东西。", "想让观众追下一集，结尾怎么剪？", [{id:"A", 文本:"方案A：主角刚打开保险箱，里面照片只露出一角就断"},{id:"B", 文本:"方案B：把所有人物结局都交代完并淡出"}], "A", "🎉 正确！未完成的信息会制造追看。", "❌ 全部交代完，下一集动力就弱了。"],
+            ["B-roll补信息", "产品、证据、环境等B-roll能补足口播信息，让画面不只是人脸。", "线索：口播说到哪里，画面补到哪里。", "博主说“这个按钮藏得很深”，画面该切什么？", [{id:"A", 文本:"方案A：屏幕录制特写，手指点出隐藏按钮位置"},{id:"B", 文本:"方案B：继续拍博主脸，不给界面"}], "A", "🎉 正确！B-roll把抽象描述变成可见操作。", "❌ 只有人脸会让信息停在口头。"],
+            ["节奏留白", "短视频不是全程快切，关键情绪前后要给极短停顿，让重音能落下。", "线索：停顿也可以是节奏。", "角色听到判决后，哪种处理更有力量？", [{id:"A", 文本:"方案A：切近景，停半秒只留呼吸声，再进入下一句"},{id:"B", 文本:"方案B：立刻连切五个无关素材"}], "A", "🎉 正确！短停顿让观众接住情绪。", "❌ 连续乱切会冲掉反应。"],
+            ["画面优先级", "剪辑要让观众一眼知道看哪里，主体、字幕、贴纸不能互相抢。", "线索：一个画面只设一个主焦点。", "人物说关键证据时，贴纸怎么放？", [{id:"A", 文本:"方案A：缩小贴纸，给证据特写和关键词字幕让位"},{id:"B", 文本:"方案B：贴纸盖住证据，字幕再压住人物脸"}], "A", "🎉 正确！画面焦点清楚，信息才进脑。", "❌ 元素互抢会让观众不知道看哪里。"],
+            ["同屏对比", "教程、测评、改造类短视频常用前后对比提高理解效率。", "线索：变化类内容要让结果可比。", "剪一条改造视频，最适合的展示方式是？", [{id:"A", 文本:"方案A：左边改造前，右边改造后，同步标出差异"},{id:"B", 文本:"方案B：只拍改造后，不给前情"}], "A", "🎉 正确！同屏对比让变化立刻成立。", "❌ 没有前情，结果冲击会变弱。"],
+            ["口播切画面", "口播视频要按语义切画面，观点、例子、证据、结论各有画面支撑。", "线索：每个信息单元都要有画面承担。", "口播讲“错误示范”和“正确示范”，怎么剪？", [{id:"A", 文本:"方案A：先切错误操作，再切正确操作，字幕标注差异"},{id:"B", 文本:"方案B：全程一个机位讲完，不出现示范"}], "A", "🎉 正确！示范镜头让观点可验证。", "❌ 没有画面证据，口播说服力下降。"],
+            ["反转遮挡", "短视频反转常通过遮挡、延迟露出、先声后画来保留悬念。", "线索：先不让观众看全。", "想隐藏送礼对象，怎么剪？", [{id:"A", 文本:"方案A：先拍礼物和背影，最后才露出收礼人的脸"},{id:"B", 文本:"方案B：第一镜直接拍清所有人和礼物"}], "A", "🎉 正确！延迟露出让反转有空间。", "❌ 一开始全露，悬念就没了。"],
+            ["爆点前置", "如果素材里有强结果，短视频常先露一点结果，再回到过程。", "线索：先给结果钩子，再解释怎么发生。", "做一条修复旧手机视频，怎么开头？", [{id:"A", 文本:"方案A：先闪现修复后亮屏，再回到拆机过程"},{id:"B", 文本:"方案B：从找螺丝刀开始慢慢铺垫"}], "A", "🎉 正确！结果前置能提高继续看的理由。", "❌ 低信息准备动作不适合开头。"],
+            ["切反应别切解释", "很多时候观众已经懂了，继续解释不如切反应和后果。", "线索：让画面替台词收尾。", "证据已经清楚后，下一步怎么剪更爽？", [{id:"A", 文本:"方案A：切众人沉默和反派后退，再进主角一句短台词"},{id:"B", 文本:"方案B：主角再复述证据来龙去脉30秒"}], "A", "🎉 正确！反应和后果比重复解释更有冲击。", "❌ 复述会拖慢爽点释放。"],
+            ["转场服务内容", "转场不是装饰，要服务时间、空间、情绪或逻辑变化。", "线索：能硬切就别乱炫技。", "同一场对话中间，最稳的转场是？", [{id:"A", 文本:"方案A：直接硬切到对方反应，保持对话压力"},{id:"B", 文本:"方案B：加一个旋转爆闪转场打断对话"}], "A", "🎉 正确！硬切保住了对话张力。", "❌ 花转场会把观众从情境里拽出来。"],
+            ["封面帧意识", "短视频剪辑要考虑可被截图当封面的强画面：冲突、表情、结果或问题。", "线索：哪一帧能让人点进来。", "成片里最适合作封面帧的是？", [{id:"A", 文本:"方案A：主角举证据对峙，反派表情失控"},{id:"B", 文本:"方案B：无人走廊的普通空镜"}], "A", "🎉 正确！强冲突帧更适合吸引点击。", "❌ 普通空镜缺少点击理由。"]
+        ];
+
+        const 简单选择 = 简单选择数据.map((x, i) => 选择关(i + 1, `简单第${i + 1}关：短视频${x[0]}`, `🏅 短视频剪辑入门 LV.${i + 1}`, `【短视频剪辑】${x[1]}`, x[2], x[3], x[4], x[5], 5, -20, x[6], x[7]));
+
+        const 简单组接数据 = [
+            ["开头钩子", "把冲突前置，删掉低信息铺垫。", ["老板拍桌质问", "主角抬眼反问", "合同漏洞特写", "众人安静反应", "主角甩出证据"]],
+            ["口播教程", "口播剪辑要观点、示范、结果连续。", ["提出痛点问题", "展示错误操作", "切正确操作特写", "结果对比", "一句总结口诀"]],
+            ["探店种草", "探店短视频要先结果吸引，再补环境、过程和体验。", ["成品近景冒热气", "店门招牌快速建立", "制作过程卡点", "第一口反应", "价格和推荐字幕"]],
+            ["剧情反转", "短剧情用误会、证据、反应完成爽点。", ["女主被误会", "反派得意近景", "手机证据亮出", "众人表情反转", "女主离场留悬念"]],
+            ["带货讲解", "带货剪辑要问题、功能、证据、购买理由顺序清楚。", ["用户痛点画面", "产品功能特写", "使用前后对比", "真实细节展示", "价格福利字幕"]],
+            ["改造前后", "改造类视频的核心是让变化被看见。", ["改造前全景", "问题区域特写", "快速施工跳剪", "改造后同角度", "前后分屏对比"]],
+            ["情绪留白", "短视频也需要给关键情绪半拍呼吸。", ["收到坏消息", "人物近景停顿", "手指攥紧特写", "抬头做决定", "切到行动开始"]],
+            ["知识拆条", "知识类内容要一条信息一个镜头支撑。", ["抛出常见误区", "错误示范画面", "正确原理图示", "实操演示", "结尾记忆点"]],
+            ["Vlog节奏", "Vlog要用动作节点压缩一天，而不是流水账。", ["出门关门", "地铁到站", "工作重点特写", "傍晚疲惫反应", "夜晚总结一句话"]],
+            ["美食卡点", "美食剪辑靠声音、动作、质感和结果递进。", ["食材落案板", "刀切卡点", "下锅滋啦", "酱汁包裹特写", "入口反应"]],
+            ["悬念开箱", "开箱要延迟露出最关键物品。", ["快递箱异常标签", "刀划开胶带", "手伸入箱内", "主角表情变化", "物品露出一角"]],
+            ["职场爽点", "职场短剧要把压迫、证据、反击剪清楚。", ["领导甩锅", "同事低头沉默", "主角打开录音", "录音波形特写", "领导脸色变化"]],
+            ["旅行转场", "旅行短视频转场要用动作或声音连接空间。", ["关上家门", "车窗外景掠过", "目的地地标", "脚踩沙滩", "日落回头笑"]],
+            ["测评结构", "测评要先说标准，再给过程和结论。", ["提出测试问题", "展示测试条件", "关键测试过程", "数据结果特写", "一句购买建议"]],
+            ["健身训练", "训练视频要动作起点、发力点、错误提醒和结果。", ["动作准备姿势", "发力瞬间特写", "错误姿势对比", "正确动作慢放", "训练结果字幕"]],
+            ["宠物趣味", "萌宠短视频靠预期、反差和反应。", ["宠物盯着食物", "主人假装离开", "宠物偷看镜头", "突然伸爪", "主人回头抓包"]],
+            ["情感独白", "情感类剪辑要让画面承接句子里的情绪。", ["夜路背影", "手机未接来电", "手指停在发送键", "眼泪近景", "删除文字离开"]],
+            ["热点混剪", "热点混剪要先抓主题，再用相似动作或声音连接素材。", ["热点标题截图", "核心人物发言", "现场反应", "相似事件对比", "观点字幕收束"]],
+            ["结尾追更", "短剧结尾要给下一集问题。", ["主角以为胜利", "门外脚步声", "陌生号码来电", "主角接起变脸", "黑屏字幕：他回来了"]],
+            ["完播闭环", "最后一镜要回应开头问题，让观众获得闭环。", ["开头提出问题", "过程快速验证", "关键失败点", "调整后成功", "回扣开头答案"]]
+        ];
+
+        const 简单组接 = 简单组接数据.map((x, i) => {
+            const 数量 = 递进镜头数(i, 简单组接数据.length, 3, 5);
+            const 步骤 = x[2].slice(0, 数量).map((文本, j) => ({id:编号(j), 文本:`【${x[0]}】${文本}`}));
+            return 组接关(i + 21, `简单第${i + 21}关：${x[0]}组接（${数量}镜）`, `🏅 短视频时间线 LV.${i + 21}`, `【短视频实操】${x[1]}本关需要按剪辑逻辑接出 ${数量} 个镜头。`, `线索：本关主线是 ${数量} 镜，先抓钩子，再接信息，再落结果。`, "把乱序素材接成一条短视频可用时间线。", 步骤, 6, -20, "🎉 正确！短视频时间线清楚，信息点推进干净。", "❌ 诊断：短视频剪辑顺序不够顺，先检查钩子、信息、反应、结果有没有倒置。");
+        });
+
+        const 困难选择数据 = [
+            ["L-cut情绪桥", "高级剪辑常用声音提前或延后连接场景，让观众先被声音牵引。", "线索：下一场声音先进入。", "从主角沉默切到发布会爆发，怎么剪更顺？", [{id:"A", 文本:"方案A：掌声和闪光灯声先压进沉默近景，再切发布会"},{id:"B", 文本:"方案B：沉默画面结束后音画同时硬切"}], "A", "🎉 正确！声音提前让转场更有牵引。", "❌ 硬切也能用，但这里少了情绪桥。"],
+            ["交叉剪辑", "两条行动线同时推进，可以制造倒计时压力。", "线索：把同时性剪出来。", "短剧里主角赶去阻止签约，怎样剪更紧？", [{id:"A", 文本:"方案A：签约倒计时和主角赶路交替剪"},{id:"B", 文本:"方案B：先完整拍赶路，再完整拍签约"}], "A", "🎉 正确！交叉剪辑让两条线互相加压。", "❌ 分开剪会削弱紧迫感。"],
+            ["匹配剪辑", "用动作、构图或声音相似性连接不同镜头，可以让转场更高级。", "线索：找相似动作做桥。", "从小时候跑步切到成年奔跑，最适合的剪点是？", [{id:"A", 文本:"方案A：两段奔跑脚落地的同一动作点匹配切"},{id:"B", 文本:"方案B：随机切到成年人物静坐"}], "A", "🎉 正确！动作匹配让时间跳跃更顺。", "❌ 随机切换缺少连接动机。"],
+            ["信息延迟", "反转剪辑要控制观众知道信息的时机，过早揭示会毁掉爽点。", "线索：先让观众误判，再补关键证据。", "要隐藏真凶身份，前半段应该怎么剪？", [{id:"A", 文本:"方案A：只给手、背影和反应，不露完整正脸"},{id:"B", 文本:"方案B：第一镜直接给真凶正脸和证据"}], "A", "🎉 正确！信息延迟保住了反转空间。", "❌ 过早摊牌会让悬念消失。"],
+            ["节奏曲线", "高阶剪辑要有速度变化：铺垫、加速、停顿、爆点。", "线索：不要全程一个速度。", "一段反击戏的节奏应该怎么走？", [{id:"A", 文本:"方案A：慢压迫、快证据、短停顿、爆发台词"},{id:"B", 文本:"方案B：全程同样速度平均切"}], "A", "🎉 正确！节奏曲线让爽点更有冲击。", "❌ 平均速度会让重点不突出。"],
+            ["蒙太奇表达", "剪辑可以通过并置表达观点，不只是顺故事。", "线索：两个画面放一起产生第三层意思。", "要讽刺老板画饼，怎么剪？", [{id:"A", 文本:"方案A：老板讲梦想，切员工深夜吃冷饭"},{id:"B", 文本:"方案B：老板讲话连续拍十个角度"}], "A", "🎉 正确！并置产生了讽刺意义。", "❌ 多角度重复并不等于表达。"],
+            ["声画对位", "画面和声音产生反差，能制造讽刺、悲凉或复杂情绪。", "线索：声音可以反着解释画面。", "角色失业时配什么更有反差？", [{id:"A", 文本:"方案A：画面收拾工位，背景仍播公司庆功广播"},{id:"B", 文本:"方案B：直接铺悲伤钢琴解释情绪"}], "A", "🎉 正确！对位让情绪更有层次。", "❌ 直给悲伤会比较单层。"],
+            ["轴线稳定", "多机位剪辑要维护方向关系，除非你故意用过渡重置空间。", "线索：视线方向不能乱跳。", "两人谈判剪反打，哪种更稳？", [{id:"A", 文本:"方案A：保持轴线同侧，A看右、B看左"},{id:"B", 文本:"方案B：每个镜头随机换边"}], "A", "🎉 正确！轴线稳定，空间才清楚。", "❌ 随机换边会让观众迷路。"],
+            ["反应链", "强事件后要剪出反应链：当事人、旁观者、对手，情绪才会扩散。", "线索：一个爆点要有多个承接。", "证据公开后，怎么剪更有群戏冲击？", [{id:"A", 文本:"方案A：主角、反派、旁观者三组反应依次接住"},{id:"B", 文本:"方案B：只继续拍投影屏幕不切人"}], "A", "🎉 正确！反应链让爆点扩散到全场。", "❌ 只拍屏幕会缺少情绪回声。"],
+            ["结尾回扣", "完整段落的最后一镜最好回应开头问题或推进下一问题。", "线索：结尾不是停下，是回扣或转钩。", "短剧一集结尾最有效的是？", [{id:"A", 文本:"方案A：回到开头那枚戒指，但这次戒指在陌生人手上"},{id:"B", 文本:"方案B：随便切一张城市空镜结束"}], "A", "🎉 正确！回扣让段落闭合，同时制造新疑问。", "❌ 随机空镜很难承担结尾力量。"]
+        ];
+
+        const 困难选择 = 困难选择数据.map((x, i) => 选择关(i + 1, `困难第${i + 1}关：${x[0]}`, `🔥 剪辑骨干判断 LV.${i + 1}`, `【进阶剪辑】${x[1]}`, x[2], x[3], x[4], x[5], 10, -30, x[6], x[7]));
+
+        const 困难组接数据 = [
+            ["反击短剧", ["女主被当众否定", "反派冷笑补刀", "女主打开手机录音", "录音波形特写", "众人安静", "反派脸色变化", "女主一句反击", "老板转身质问反派", "女主离开", "门关上留悬念"]],
+            ["发布会危机", ["主持人宣布产品上线", "后台屏幕报错", "技术员手忙脚乱", "对手在台下偷笑", "主角听见耳返提示", "主角改讲真实案例", "观众开始抬头", "后台修复成功", "大屏亮起", "掌声爆发"]],
+            ["悬疑短片", ["空房间建立", "手机震动", "主角看见陌生短信", "门外脚步声提前进入", "主角走向门口", "猫眼主观镜头", "走廊空无一人", "地上出现信封", "信封照片特写", "主角回头看向屋内"]],
+            ["人物误会", ["男主看到女主上车", "车内男人递出文件", "男主误会转身", "女主回头没看到他", "文件封面露出医院字样", "男主在雨中删消息", "女主电话打来", "男主拒接", "女主拿着报告落泪", "雨声压过铃声"]],
+            ["带货强转化", ["用户痛点开场", "错误产品失败", "主品出现", "核心功能特写", "现场测试", "数据对比", "用户反应", "价格利益点", "库存倒计时", "下单动作"]],
+            ["知识爆款", ["抛出反常识问题", "错误案例快切", "暂停画面标红问题", "正确步骤一", "正确步骤二", "结果对比", "常见坑提醒", "口诀总结", "评论区问题引导", "结尾回扣问题"]],
+            ["情绪混剪", ["人物独自走夜路", "旁白第一句进入", "旧照片闪回", "消息未发送", "地铁窗反影", "朋友语音回放", "人物停下", "删掉长文字", "只发一句我到了", "夜景空镜收束"]],
+            ["多线救援", ["孩子发出求救定位", "主角看到手机", "反派发现定位", "主角冲出门", "反派关闭灯光", "孩子躲进柜子", "主角堵在路口", "定位信号变弱", "主角听到画外声", "门被撞开"]],
+            ["职场群戏", ["会议全景建立", "老板质问项目失败", "同事甩锅", "主角沉默", "主角翻开日志", "关键时间点特写", "同事表情慌乱", "老板看向同事", "主角补充证据", "会议室安静"]],
+            ["结尾大反转", ["主角以为抓到真凶", "警察带走嫌疑人", "主角松一口气", "桌上手机亮起", "未知号码发来照片", "照片显示另一个现场", "主角脸色变了", "远处传来熟悉铃声", "镜头推向门缝", "门外站着真正黑手"]]
+        ];
+
+        const 困难组接 = 困难组接数据.map((x, i) => {
+            const 数量 = 递进镜头数(i, 困难组接数据.length, 5, 10);
+            const 步骤 = x[1].slice(0, 数量).map((文本, j) => ({id:编号(j), 文本:`【${x[0]}】${文本}`}));
+            return 组接关(i + 11, `困难第${i + 11}关：${x[0]}长轨（${数量}镜）`, `🔥 多镜头剪辑 LV.${i + 11}`, `【高阶实操】本关用 ${数量} 个镜头训练长轨剪辑：节奏、信息延迟、反应链和声音桥都要成立。`, `线索：本关主线是 ${数量} 镜，先建立局面，再加压，再释放或转钩。`, "把乱序素材接成一段有节奏曲线的完整短剧/短视频段落。", 步骤, 15, -30, "🎉 正确！长轨剪辑成立，信息推进和情绪释放都接住了。", "❌ 诊断：长轨顺序破坏了节奏曲线，请检查建立、加压、揭示、反应的先后关系。", [
+                {id:`W${i}A`, 文本:"【干扰】无关城市空镜"},
+                {id:`W${i}B`, 文本:"【干扰】重复表情慢动作"}
+            ]);
+        });
+
+        const 地狱选择数据 = [
+            ["多线叙事控制", "地狱模式考的是在多条信息线之间分配观众注意力。", "线索：每条线都要推进，不能只是插花。", "三线并行的救援戏怎么剪最稳？", [{id:"A", 文本:"方案A：受困者、救援者、反派阻挠按倒计时交替升级"},{id:"B", 文本:"方案B：随机插入三条线，谁出现都不影响剧情"}], "A", "🎉 正确！多线剪辑必须互相加压。", "❌ 随机插入会让多线变噪音。"],
+            ["节奏断裂设计", "高级剪辑可以故意断裂，但必须服务心理、悬念或主题。", "线索：破坏连续性也要有目的。", "人物精神崩溃段落里，哪种跳切更合理？", [{id:"A", 文本:"方案A：声音连续，画面跳切到不同时间的同一动作"},{id:"B", 文本:"方案B：毫无关系的素材随机闪烁"}], "A", "🎉 正确！有声音锚点的跳切能表达心理碎裂。", "❌ 随机闪烁只会显得失控。"],
+            ["声音主导剪辑", "有时声音轨决定剪辑结构，画面只是被声音牵引。", "线索：先设计听觉节奏，再安排画面落点。", "一段审讯回忆该如何用声音组织？", [{id:"A", 文本:"方案A：法槌声贯穿现实与回忆，每次敲击切一个证据画面"},{id:"B", 文本:"方案B：每个镜头都配不同无关音效"}], "A", "🎉 正确！声音成为结构骨架。", "❌ 无关音效会破坏统一节奏。"],
+            ["主题蒙太奇", "终极剪辑不是只讲发生了什么，还要让观众感到你在表达什么。", "线索：用并置表达立场。", "要表达流量机器吞噬创作者，怎么剪？", [{id:"A", 文本:"方案A：后台数据暴涨、创作者熬夜崩溃、弹幕继续催更交叉并置"},{id:"B", 文本:"方案B：只展示数据面板不断上涨"}], "A", "🎉 正确！并置让主题从事件里长出来。", "❌ 单拍数据只剩信息，没有态度。"],
+            ["AI剪辑提示链", "把剪辑交给 AI 时，必须给出顺序、镜头数、节奏、声音、字幕和禁用项。", "线索：提示词要像剪辑单，不像形容词。", "哪个 AI 剪辑指令更可执行？", [{id:"A", 文本:"方案A：按7镜输出：钩子、冲突、证据、反应、反击、后果、追更；每镜含字幕和音效点"},{id:"B", 文本:"方案B：剪得高级一点，节奏好一点，有电影感"}], "A", "🎉 正确！这才是能落到时间线的提示链。", "❌ 空泛形容词无法控制剪辑结构。"]
+        ];
+
+        const 地狱选择 = 地狱选择数据.map((x, i) => 选择关(i + 1, `地狱第${i + 1}关：${x[0]}`, `👑 剪辑总监判断 LV.${i + 1}`, `【终极剪辑】${x[1]}`, x[2], x[3], x[4], x[5], 30, -50, x[6], x[7]));
+
+        const 地狱组接数据 = [
+            ["三线救援终局", ["受困者手机电量只剩1%", "救援者冲进地下停车场", "反派切断监控", "受困者听见水声上涨", "救援者看见错误楼层标识", "反派发现定位恢复", "受困者敲击管道", "救援者停下听声", "反派逼近楼梯口", "管道声和脚步声交叉", "救援者砸开铁门", "受困者被水淹到肩膀", "反派关掉总闸", "手电光扫到受困者", "黑屏只剩呼吸声"]],
+            ["创作者崩溃蒙太奇", ["后台数据曲线暴涨", "创作者凌晨剪片", "弹幕催更刷屏", "咖啡杯堆满桌面", "手机提示合作报价", "创作者删掉崩溃自拍视频", "数据再次上涨", "朋友电话未接", "时间线密密麻麻", "创作者盯着空白封面", "系统提示发布成功", "评论区继续要求下一集", "创作者关掉屏幕", "房间只剩风扇声", "第二天闹钟响起"]],
+            ["庭审反转", ["法庭全景建立", "证人指认主角", "主角低头沉默", "律师放出第一段录音", "检方反驳录音不完整", "法槌声压住争吵", "画面闪回缺失片段", "证人手表时间特写", "监控画面出现时间差", "旁听席开始骚动", "证人额头出汗", "律师暂停半秒", "第二段录音接上真相", "主角抬头看向证人", "证人崩溃承认"]],
+            ["品牌大片短视频版", ["产品破损旧状态", "用户皱眉失败", "工厂细节快切", "设计草图闪过", "核心零件特写", "测试失败画面", "工程师调整参数", "第二次测试成功", "用户重新上手", "使用场景蒙太奇", "前后对比同屏", "品牌口号出现", "价格权益字幕", "用户真实反馈", "结尾产品英雄镜头"]],
+            ["AI导演终极提示链", ["明确视频目标和受众", "规定总镜头数15镜", "第一镜必须是冲突钩子", "第二镜交代人物处境", "第三镜给关键道具", "第四镜进入动作推进", "第五镜使用J-cut提前给声音", "第六镜给对手反应", "第七镜用特写揭示证据", "第八镜短暂停顿", "第九镜进入反击台词", "第十镜切群体反应", "第十一镜补后果画面", "第十二镜用蒙太奇表达主题", "第十三镜回扣开头", "第十四镜制造追更悬念", "第十五镜黑屏字幕收束"]]
+        ];
+
+        const 地狱组接 = 地狱组接数据.map((x, i) => {
+            const 数量 = 递进镜头数(i, 地狱组接数据.length, 7, 15);
+            const 步骤 = x[1].slice(0, 数量).map((文本, j) => ({id:编号(j), 文本:`【${x[0]}】${文本}`}));
+            return 组接关(i + 6, `地狱第${i + 6}关：${x[0]}多轨（${数量}镜）`, `👑 终极剪辑多轨 LV.${i + 6}`, `【终极实操】本关用 ${数量} 个镜头训练多线剪辑、声音结构、主题蒙太奇和追更钩子。`, `终极线索：本关主线是 ${数量} 镜，先建立压力，再交叉升级，最后用反应或主题镜头收束。`, "把全部乱序素材接成一条导演级多轨时间线。注意干扰素材会破坏主线。", 步骤, 40, -50, "🏆 正确！多轨剪辑链闭合，节奏、信息和主题都成立。", "❌ 诊断：终极时间线出现断点。请优先检查开场压力、交叉推进和结尾回扣。", [
+                {id:`W${i}A`, 文本:"【干扰】无动机航拍城市夜景"},
+                {id:`W${i}B`, 文本:"【干扰】随机慢动作咖啡拉花"},
+                {id:`W${i}C`, 文本:"【干扰】重复解释性口播"}
+            ]);
+        });
+
+        return {
+            简单: [...简单选择, ...简单组接],
+            困难: [...困难选择, ...困难组接],
+            地狱: [...地狱选择, ...地狱组接]
+        };
+    })();
+
+
+    let 当前状态 = { 难度: "", 精力值: 100, 技能分: 0, 当前关卡: 1, 轨道数据: [], 提示机会: 3 };
+
+
+
+    function 读取存档记忆() {
+
+        const 缓存数据 = localStorage.getItem("赛博导演存档_Lai");
+
+        if (缓存数据 !== null && 缓存数据 !== undefined && 缓存数据 !== "") {
+
+            try {
+
+                const 备份 = JSON.parse(缓存数据);
+
+                if (备份 && (备份.技能分 > 0 || 备份.当前关卡 > 1)) {
+
+                    当前状态 = 备份;
+
+                    document.getElementById("记忆恢复提示").style.display = "block";
+
+                }
+
+            } catch(e) { console.log("初始化全新状态机。"); }
+
+        }
+
+    }
+
+
+
+    function 写入存档记忆() { localStorage.setItem("赛博导演存档_Lai", JSON.stringify(当前状态)); }
+
+
+
+    function 重置游戏档案() {
+
+        if(confirm("🧼 确定要擦除所有的关卡进度和本地缓存吗？")) {
+
+            localStorage.removeItem("赛博导演存档_Lai");
+
+            当前状态 = { 难度: "", 精力值: 100, 技能分: 0, 当前关卡: 1, 轨道数据: [], 提示机会: 3 };
+
+            document.getElementById("记忆恢复提示").style.display = "none";
+
+            document.getElementById("精力值").innerText = 当前状态.精力值;
+
+            document.getElementById("技能分").innerText = 当前状态.技能分;
+
+            document.getElementById("提示值").innerText = 当前状态.提示机会;
+
+            alert("🧼 数据归零！");
+
+        }
+
+    }
+
+
+
+    function 选择难度(mode) {
+
+        音效.play('click');
+
+        if(当前状态.难度 !== mode) {
+
+            当前状态.难度 = mode;
+
+            当前状态.当前关卡 = 1;
+
+            当前状态.精力值 = 100;
+
+            当前状态.提示机会 = 3;
+
+        }
+
+        当前状态.轨道数据 = [];
+
+        写入存档记忆();
+
+        document.getElementById("模式界面").classList.add("隐藏");
+
+        document.getElementById("地图界面").classList.remove("隐藏");
+
+        document.getElementById("地图标题").innerText = `⚡ ${mode}模式调度台 ⚡`;
+
+        渲染地图();
+
+    }
+
+
+
+    function 返回模式选择() {
+
+        音效.play('click');
+
+        document.getElementById("地图界面").classList.add("隐藏");
+
+        document.getElementById("模式界面").classList.remove("隐藏");
+
+        if(当前状态.技能分 > 0 || 当前状态.当前关卡 > 1) {
+
+            document.getElementById("记忆恢复提示").style.display = "block";
+
+        }
+
+    }
+
+
+
+    function 渲染地图() {
+
+        const 容器 = document.getElementById("关卡列表");
+
+        容器.innerHTML = "";
+
+        const 关卡集 = 题库[当前状态.难度];
+
+        
+
+        关卡集.forEach(关 => {
+
+            const 节点 = document.createElement("div");
+
+            if (关.关卡 === 当前状态.当前关卡) {
+
+                节点.className = "关卡节点 激活";
+
+                节点.innerHTML = `⚡ ${关.名称} <span style="position:absolute;right:15px;color:var(--霓虹青)">挑战中</span>`;
+
+                节点.onclick = () => 进入学习();
+
+            } else if (关.关卡 < 当前状态.当前关卡) {
+
+                节点.className = "关卡节点 通关";
+
+                节点.innerHTML = `✅ ${关.名称} <span class="勋章标签">${关.勋章} · 永久锁死</span>`;
+
+            } else {
+
+                节点.className = "关卡节点 锁定";
+
+                节点.innerText = `🔒 ${关.名称}`;
+
+            }
+
+            容器.appendChild(节点);
+
+        });
+
+        
+
+        document.getElementById("精力值").innerText = 当前状态.精力值;
+
+        document.getElementById("技能分").innerText = 当前状态.技能分;
+
+        document.getElementById("提示值").innerText = 当前状态.提示机会;
+
+    }
+
+
+
+    function 进入学习() {
+
+        音效.play('click');
+
+        const 关 = 获取当前关卡对象();
+
+        document.getElementById("地图界面").classList.add("隐藏");
+
+        document.getElementById("学习界面").classList.remove("隐藏");
+
+        document.getElementById("学习标题").innerText = `🧠 思维觉醒：[第 ${关.关卡} 关]`;
+
+        document.getElementById("学习内容").innerHTML = 关.学;
+
+        document.getElementById("锦囊内容").innerText = 关.锦囊;
+
+    }
+
+
+
+    function 进入实战() {
+
+        音效.play('click');
+
+        const 关 = 获取当前关卡对象();
+
+        document.getElementById("学习界面").classList.add("隐藏");
+
+        document.getElementById("答题界面").classList.remove("隐藏");
+
+        document.getElementById("任务标题").innerText = `🎬 剪辑操盘台：第 ${关.关卡} 关`;
+
+        document.getElementById("任务情境").innerHTML = 关.任务;
+
+        
+
+        隐藏反馈区();
+
+        当前状态.轨道数据 = (关.类型 === "选择") ? "" : [];
+
+
+
+        if(关.类型 === "选择") {
+
+            document.getElementById("组接题容器").classList.add("隐藏");
+
+            document.getElementById("选择题容器").classList.remove("隐藏");
+
+            const 列表 = document.getElementById("选择题列表");
+
+            列表.innerHTML = "";
+
+            关.素材.forEach(素 => {
+
+                const 项 = document.createElement("div");
+
+                项.className = "选择题项";
+
+                项.innerText = 素.文本;
+
+                项.onclick = () => {
+
+                    音效.play('click');
+
+                    隐藏反馈区();
+
+                    当前状态.轨道数据 = 素.id; 
+
+                    Array.from(列表.children).forEach(c => c.style.borderColor = "var(--边框线)");
+
+                    项.style.borderColor = "var(--霓虹青)";
+
+                };
+
+                列表.appendChild(项);
+
+            });
+
+        } else {
+
+            document.getElementById("选择题容器").classList.add("隐藏");
+
+            document.getElementById("组接题容器").classList.remove("隐藏");
+
+            重新生成素材架(关);
+
+            更新轨道渲染(关);
+
+        }
+
+    }
+
+
+
+    // 🛠️ 终极清洗点：重构反馈清除逻辑，剔除任何可能导致 DOM 假死的未定义节点操作
+
+    function 隐藏反馈区() {
+
+        const 反馈 = document.getElementById("反馈区");
+
+        if (反馈) {
+
+            反馈.innerText = "";
+
+            反馈.style.display = "none";
+
+        }
+
+        const 控制台 = document.getElementById("控制台");
+
+        if (控制台) {
+
+            控制台.classList.remove("大盘暴涨震动", "数据崩盘震动");
+
+        }
+
+        const 大字报 = document.getElementById("赛博大字报");
+
+        if (大字报) {
+
+            大字报.className = "";
+
+            大字报.innerText = "";
+
+        }
+
+    }
+
+
+
+    function 重新生成素材架(关) {
+
+        const 架 = document.getElementById("素材架");
+
+        架.innerHTML = "";
+
+        关.素材.forEach(素 => {
+
+            const 块 = document.createElement("div");
+
+            块.className = "素材块";
+
+            块.id = `素材-${素.id}`;
+
+            块.innerText = 素.文本;
+
+            块.onclick = () => {
+
+                if(当前状态.轨道数据.includes(素.id)) return;
+
+                音效.play('click');
+
+                隐藏反馈区();
+
+                当前状态.轨道数据.push(素.id);
+
+                块.className = "素材块 已挂载";
+
+                更新轨道渲染(关);
+
+            };
+
+            架.appendChild(块);
+
+        });
+
+    }
+
+
+
+    const 中文数字 = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四", "十五"];
+
+    function 获取镜序(索引) {
+
+        let 序号 = 索引 + 1;
+
+        if(序号 <= 15) return 中文数字[序号];
+
+        return 序号;
+
+    }
+
+
+
+    function 更新轨道渲染(关) {
+
+        const 轨道 = document.getElementById("时间线轨道");
+
+        轨道.innerHTML = "";
+
+        if(当前状态.轨道数据.length === 0) {
+
+            轨道.innerHTML = '<span class="提示文字">【时间线空轨，点击上方乱序卡片拼组】</span>';
+
+            return;
+
+        }
+
+        当前状态.轨道数据.forEach((id, 索引) => {
+
+            const 素 = 关.素材.find(s => s.id === id);
+
+            const 块 = document.createElement("div");
+
+            块.className = "轨道素材块";
+
+            块.innerHTML = `<span>[轨道第${获取镜序(索引)}镜] ${素.文本}</span> <span class="轨道删除按钮" onclick="从轨道移除('${id}', event)">✕</span>`;
+
+            轨道.appendChild(块);
+
+        });
+
+    }
+
+
+
+    window.从轨道移除 = function(id, e) {
+
+        e.stopPropagation();
+
+        音效.play('click');
+
+        const 关 = 获取当前关卡对象();
+
+        隐藏反馈区();
+
+        当前状态.轨道数据 = 当前状态.轨道数据.filter(x => x !== id);
+
+        const 块 = document.getElementById(`素材-${id}`);
+
+        if(块) 块.className = "素材块";
+
+        更新轨道渲染(关);
+
+    };
+
+
+
+    function 触发提示系统() {
+
+        if(当前状态.提示机会 <= 0) {
+
+            alert("❌ 赛博能量不足！你的锦囊机会已经用光！");
+
+            return;
+
+        }
+
+        const 关 = 获取当前关卡对象();
+
+        if(关.类型 === "选择") {
+
+            alert(`💡 锦囊标记提示：正确答案就是选项 [ ${关.答案} ] ！`);
+
+            return;
+
+        }
+
+        let 下一个所需索引 = 当前状态.轨道数据.length;
+
+        if(下一个所需索引 >= 关.答案.length && 关.答案.length > 0) {
+
+            alert("💡 时间线主干已拼完，请直接挑战下一关进行渲染导出！");
+
+            return;
+
+        }
+
+        let 下一个正确ID = 关.答案[下一个所需索引];
+
+        const 目标卡片 = document.getElementById(`素材-${下一个正确ID}`);
+
+        if(目标卡片) {
+
+            音效.play('click');
+
+            当前状态.提示机会--;
+
+            document.getElementById("提示值").innerText = 当前状态.提示机会;
+
+            目标卡片.classList.add("高亮标记");
+
+            setTimeout(() => { 目标卡片.classList.remove("高亮标记"); }, 4000);
+
+        }
+
+    }
+
+
+
+    function 开始后台渲染流程() {
+
+        const 关 = 获取当前关卡对象();
+
+        if(关.类型 === "组接" && 当前状态.轨道数据.length === 0) { alert("⚠️ PR警告：轨道上没有时空碎片！"); return; }
+
+        if(关.类型 === "选择" && !当前状态.轨道数据) { alert("⚠️ PR警告：你还没激活唯一的剪法主线！"); return; }
+
+
+
+        隐藏反馈区();
+
+        执行核心结算逻辑(关);
+
+    }
+
+
+
+    function 执行核心结算逻辑(关) {
+
+        const 结算 = 关.校验(当前状态.轨道数据);
+
+        const 反馈 = document.getElementById("反馈区");
+
+        const 控制台 = document.getElementById("控制台");
+
+        const 大字报 = document.getElementById("赛博大字报");
+
+        
+
+        反馈.innerHTML = 结算.反馈;
+
+        反馈.style.display = "block"; 
+
+
+
+        if (结算.成功) {
+
+            音效.play('right');
+
+            控制台.classList.add("大盘暴涨震动");
+
+            大字报.innerText = "挑战成功";
+
+            大字报.className = "亮起正确";
+
+            setTimeout(() => {
+
+                大字报.className = "";
+
+                大字报.innerText = "";
+
+            }, 1000);
+
+
+
+            当前状态.技能分 += 结算.技能;
+
+            当前状态.提示机会++;
+
+            
+
+            document.getElementById("技能分").innerText = 当前状态.技能分;
+
+            const 完播率节点 = document.getElementById("完播率");
+            if (完播率节点) 完播率节点.innerText = 结算.完播 + "%";
+
+            document.getElementById("提示值").innerText = 当前状态.提示机会;
+
+            反馈.style.borderColor = "var(--芯片绿)";
+
+            反馈.style.color = "var(--芯片绿)";
+
+            
+
+            if (当前状态.当前关卡 === 题库[当前状态.难度].length) {
+
+                setTimeout(() => {
+
+                    alert(`👑 完美登顶！！你成功打通了【${当前状态.难度}模式】的全部高压关卡，大脑视听神经彻底固化！`);
+
+                    重置数据回到模式();
+
+                }, 1500);
+
+                return;
+
+            }
+
+            
+
+            当前状态.当前关卡 = 当前状态.当前关卡 + 1;
+
+            写入存档记忆(); 
+
+            
+
+            setTimeout(() => { 
+
+                document.getElementById("答题界面").classList.add("隐藏");
+
+                document.getElementById("地图界面").classList.remove("隐藏");
+
+                渲染地图(); 
+
+            }, 3200); 
+
+        } else {
+
+            音效.play('wrong');
+
+            控制台.classList.add("数据崩盘震动");
+
+            大字报.innerText = "挑战失败";
+
+            大字报.className = "亮起错误";
+
+            setTimeout(() => {
+
+                大字报.className = "";
+
+                大字报.innerText = "";
+
+            }, 2000);
+
+
+
+            当前状态.精力值 += 结算.扣血;
+
+            document.getElementById("精力值").innerText = 当前状态.精力值;
+
+            反馈.style.borderColor = "var(--霓虹粉)";
+
+            反馈.style.color = "var(--霓虹粉)";
+
+            
+
+            写入存档记忆(); 
+
+            
+
+            if (current_empty_hp()) {
+
+                setTimeout(() => {
+
+                    alert("🛑 游戏结束！由于你连续乱排时空轨道，50万推流血本无归，你被运营总监当场开除扫地出门！");
+
+                    重置数据回到模式();
+
+                }, 2000);
+
+            }
+
+        }
+
+    }
+
+
+
+    function current_empty_hp() {
+
+        return 当前状态.精力值 <= 0;
+
+    }
+
+
+
+    function 重置数据回到模式() {
+
+        localStorage.removeItem("赛博导演存档_Lai");
+
+        当前状态 = { 难度: "", 精力值: 100, 技能分: 0, 当前关卡: 1, 轨道数据: [], 提示机会: 3 };
+
+        document.getElementById("记忆恢复提示").style.display = "none";
+
+        返回模式选择();
+
+    }
+
+
+
+    function 获取当前关卡对象() {
+
+        return 题库[当前状态.难度].find(g => g.关卡 === 当前状态.当前关卡);
+
+    }
+
+
+
+    // ⚡ 100% 安全冷启动挂载验证
+
+    读取存档记忆();
+
+    document.getElementById("精力值").innerText = 当前状态.精力值;
+
+    document.getElementById("技能分").innerText = 当前状态.技能分;
+
+    document.getElementById("提示值").innerText = 当前状态.提示机会;
+
+</script>
+
+
+
+</body>
+
+</html> 
